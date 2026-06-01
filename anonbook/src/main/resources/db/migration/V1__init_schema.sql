@@ -1,0 +1,13 @@
+CREATE TABLE posts (
+    id BIGSERIAL PRIMARY KEY,
+    content TEXT NOT NULL,
+    image_path VARCHAR(255),
+    created_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE comments (
+    id BIGSERIAL PRIMARY KEY,
+    post_id BIGINT REFERENCES posts(id) ON DELETE CASCADE,
+    content TEXT NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
